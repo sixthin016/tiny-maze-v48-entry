@@ -60,11 +60,12 @@ class Graph:
         return dist
 
 
-    for row in os.scandir('/input'): sys.stdout = open('out'.join(row.path.split('in')), 'w')
-    for row in open(row).read().split(' ')[1:]:
+for row in os.scandir('/input'):
+    sys.stdout = open('out'.join(row.path.split('in')), 'w')
+    for row in open(row.path).read().split(' ')[1:]:
         line = len(row.split()[1]) + 1
-        start= row.find("E");
-        dist = [-(row>'#') for row in row] + [0] * line
+        start = row.find("E");
+        dist = [-(row > '#') for row in row] + [0] * line
         dist[start] = 0
         queue = deque([start])
         while queue:
